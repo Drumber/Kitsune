@@ -124,7 +124,7 @@
     <string name="character_role_supporting">Soporte</string>
     <string name="character_role_main">Principal</string>
     <string name="character_role_recurring">Recurrente</string>
-    <string name="character_role_cameo">Cameo</string>
+    <string name="character_role_cameo">Aparición</string>
     <string name="library_status_watching">Viendo</string>
     <string name="library_status_completed">Completado</string>
     <string name="library_status_on_hold">En Pausa</string>
@@ -206,7 +206,7 @@
     <string name="preference_app_theme_green">Verde</string>
     <string name="preference_media_item_size">Tamaño de Imagen de Póster</string>
     <string name="preference_media_item_size_small">Pequeño</string>
-    <string name="preference_media_item_size_medium">Medio</string>
+    <string name="preference_media_item_size_medium">Normal</string>
     <string name="preference_media_item_size_large">Grande</string>
     <string name="preference_start_fragment">Página Predeterminada</string>
     <string name="preference_start_fragment_description">La página predeterminada es %s.</string>
@@ -232,7 +232,7 @@
     <string name="preference_sfw_filter_show_all">Contenido adulto visible</string>
     <string name="preference_rating_system">Sistema de Calificación</string>
     <string name="preference_rating_system_simple">Sencillo</string>
-    <string name="preference_rating_system_regular">Regular</string>
+    <string name="preference_rating_system_regular">Medio</string>
     <string name="preference_rating_system_advanced">Avanzado</string>
     <string name="preference_remember_search_filters">Recordar filtros de búsqueda</string>
     <string name="preference_remember_search_filters_description">Aplicar los últimos filtros de búsqueda usados después de reiniciar la aplicación.</string>
@@ -392,7 +392,7 @@
     <string name="profile_data_following">%d Siguiendo</string>
     <string name="profile_data_followers">%d Seguidores</string>
     <string name="press_back_again_to_exit">Pulsa atrás de nuevo para salir</string>
-    <string name="nav_feed">Feed</string>
+    <string name="nav_feed">Contenido</string>
     <string name="notifications_title">Notificaciones</string>
     <string name="action_notifications">Notificaciones</string>
     <string name="notifications_login_required">Inicia sesión para ver tus notificaciones.</string>
@@ -428,7 +428,7 @@
     <string name="reaction_compose_title">Escribir una reacción</string>
     <string name="reaction_compose_edit_title">Editar reacción</string>
     <string name="reaction_compose_hint">Comparte tu reacción…</string>
-    <string name="reaction_compose_action_post">Publicar</string>
+    <string name="reaction_compose_action_post">Publicación</string>
     <string name="reaction_login_required">Inicia sesión para publicar una reacción.</string>
     <string name="reaction_add_to_library_required">Añade este título a tu biblioteca para publicar una reacción.</string>
     <string name="reaction_posted">Reacción publicada.</string>
@@ -464,7 +464,7 @@
     <string name="comment_reply_hint">Escribe una respuesta…</string>
     <string name="title_create_post">Nueva publicación</string>
     <string name="action_publish">Publicar</string>
-    <string name="action_post">Publicar</string>
+    <string name="action_post">Publicación</string>
     <string name="hint_post_content">¿Qué estás pensando?</string>
     <string name="label_post_options">Opciones</string>
     <string name="label_spoiler">Spoiler</string>
