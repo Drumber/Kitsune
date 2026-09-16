@@ -351,13 +351,30 @@ class MainActivity : BaseActivity() {
                 val argsResult = intent.extras?.runCatching {
                     DetailsFragmentArgs.fromBundle(this)
                 }
-                argsResult?.getOrNull()?.let { args ->
-                    val action = DetailsFragmentDirections.actionGlobalDetailsFragment(
-                        media = args.media,
-                        type = args.type,
-                        slug = args.slug
-                    )
-                    navController.navigate(action)
+                val action = argsResult?.getOrNull()
+                    ?.takeIf { it.media != null || !it.slug.isNullOrBlank() }
+                    ?.let { args ->
+                        DetailsFragmentDirections.actionGlobalDetailsFragment(
+                            media = args.media,
+                            type = args.type,
+                            slug = args.slug
+                        )
+                    } ?: intent.getStringExtra(EXTRA_MEDIA_ID)
+                    ?.takeIf(String::isNotBlank)
+                    ?.let { mediaId ->
+                        DetailsFragmentDirections.actionGlobalDetailsFragment(
+                            media = null,
+                            type = if (intent.getBooleanExtra(EXTRA_MEDIA_IS_ANIME, true)) {
+                                "anime"
+                            } else {
+                                "manga"
+                            },
+                            slug = mediaId
+                        )
+                    }
+
+                return action?.let {
+                    navController.navigate(it)
                     true
                 } ?: false
             }
@@ -462,6 +479,9 @@ class MainActivity : BaseActivity() {
     }
 
     companion object {
+        const val EXTRA_MEDIA_ID = "media_id"
+        const val EXTRA_MEDIA_IS_ANIME = "media_is_anime"
+
         private const val LAST_HANDLED_INTENT_KEY = "last_handled_intent"
         private const val BACK_PRESS_EXIT_INTERVAL_MS = 2000L
     }
