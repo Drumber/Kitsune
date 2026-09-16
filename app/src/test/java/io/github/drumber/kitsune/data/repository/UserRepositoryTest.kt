@@ -124,4 +124,19 @@ class UserRepositoryTest {
         // then
         assertThat(results).hasSize(2)
     }
+
+    @Test
+    fun shouldTrackAndConsumeReLoginRequirement() = runTest {
+        val localUserDataSource = mock<UserLocalDataSource>()
+        val remoteUserDataSource = mock<UserNetworkDataSource>()
+        val userRepository = UserRepository(localUserDataSource, remoteUserDataSource, backgroundScope)
+
+        assertThat(userRepository.isReLoginRequired()).isFalse()
+
+        userRepository.promptUserReLogIn()
+        assertThat(userRepository.isReLoginRequired()).isTrue()
+
+        userRepository.consumeReLoginRequirement()
+        assertThat(userRepository.isReLoginRequired()).isFalse()
+    }
 }

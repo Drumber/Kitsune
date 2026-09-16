@@ -58,17 +58,24 @@ class RefreshAccessTokenUseCaseTest {
     @Test
     fun shouldRefreshAccessTokenWithFailure(): Unit = runBlocking {
         // given
+        val calls = mutableListOf<String>()
         val accessTokenRepository = mock<AccessTokenRepository> {
             onSuspend { refreshAccessToken() } doThrow FakeHttpException(400)
             onSuspend { clearAccessToken() } doReturn Unit
         }
 
         val userRepository = mock<UserRepository> {
-            onSuspend { promptUserReLogIn() } doReturn Unit
+            onSuspend { promptUserReLogIn() } doAnswer {
+                calls += "prompt"
+                Unit
+            }
         }
 
         val logOutUserUseCase = mock<LogOutUserUseCase> {
-            onSuspend { invoke() } doReturn Unit
+            onSuspend { invoke() } doAnswer {
+                calls += "logout"
+                Unit
+            }
         }
 
         val refreshAccessToken = RefreshAccessTokenUseCase(accessTokenRepository, userRepository, logOutUserUseCase)
@@ -80,6 +87,7 @@ class RefreshAccessTokenUseCaseTest {
         verify(accessTokenRepository).refreshAccessToken()
         verify(userRepository).promptUserReLogIn()
         verify(logOutUserUseCase).invoke()
+        assertThat(calls).containsExactly("prompt", "logout")
         assertThat(result).isEqualTo(RefreshResult.Failure)
     }
 
