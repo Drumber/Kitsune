@@ -63,7 +63,8 @@ class GroupsRepository(
         pagingSourceFactory = {
             FollowedGroupsPagingDataSource(
                 groupsNetworkDataSource,
-                buildFollowedFilter(userId, query, pageSize)
+                buildFollowedFilter(userId, pageSize),
+                query
             )
         }
     ).flow.map { pagingData ->
@@ -133,15 +134,11 @@ class GroupsRepository(
 
     private fun buildFollowedFilter(
         userId: String,
-        query: String?,
         pageSize: Int
     ) = Filter()
         .filter("user", userId)
         .include("group", "group.category")
         .pageLimit(pageSize)
-        .apply {
-            if (!query.isNullOrBlank()) filter("query", query)
-            else sort("-createdAt")
-        }
+        .sort("-createdAt")
 
 }
