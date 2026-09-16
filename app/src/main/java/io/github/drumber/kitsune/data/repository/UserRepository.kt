@@ -38,6 +38,9 @@ class UserRepository(
     private val _userReLogInPrompt = MutableSharedFlow<Unit>()
     val userReLogInPrompt = _userReLogInPrompt.asSharedFlow()
 
+    @Volatile
+    private var reLoginRequired = false
+
     fun hasLocalUser() = _localUser.value != null
 
     fun clearLocalUser() {
@@ -68,7 +71,14 @@ class UserRepository(
         }
     }
 
+    fun isReLoginRequired() = reLoginRequired
+
+    fun consumeReLoginRequirement() {
+        reLoginRequired = false
+    }
+
     suspend fun promptUserReLogIn() {
+        reLoginRequired = true
         _userReLogInPrompt.emit(Unit)
     }
 
