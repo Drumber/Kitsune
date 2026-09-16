@@ -20,12 +20,20 @@ complexity:
     functionThreshold: 8
     constructorThreshold: 8
     ignoreDefaultParameters: true
+    ignoreAnnotated:
+      - 'Composable'
   LongMethod:
     active: true
     threshold: 80
+    ignoreAnnotated:
+      - 'Composable'
+      - 'androidx.compose.runtime.Composable'
   CyclomaticComplexMethod:
     active: true
     threshold: 20
+    ignoreAnnotated:
+      - 'Composable'
+      - 'androidx.compose.runtime.Composable'
   NestedBlockDepth:
     active: true
     threshold: 6
@@ -46,6 +54,8 @@ style:
     excludeImportStatements: true
   UnusedPrivateMember:
     active: true
+    # @Preview composables are entry points for IDE and Compose tooling.
+    ignoreAnnotated: ['Preview']
   WildcardImport:
     active: true
   ForbiddenComment:
