@@ -534,4 +534,5 @@
     <string name="report_success">Melding suksesvol gestuur</string>
     <string name="report_failure">Kon nie melding stuur nie</string>
     <string name="report_already_reported">Jy het dit reeds aangemeld.</string>
+    <string name="report_media_reaction_title">Rapporteer Reaksie</string>
 </resources>
